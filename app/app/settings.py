@@ -25,7 +25,11 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'changeme')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(int(os.environ.get('DEBUG', 0)))
 
-ALLOWED_HOSTS = []
+# SECURITY WARNING: don't use `*` in production runs. However, since
+# this repo is designed for use with minikube and is educational in
+# nature, this setting is easiest way to avoid 400 errors when trying
+# to run 'minikube service django' command. 
+ALLOWED_HOSTS = ['*']
 ALLOWED_HOSTS.extend(
     filter(
         None,
